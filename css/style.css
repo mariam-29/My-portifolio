@@ -1,0 +1,516 @@
+:root {
+  --s: min(0.142vh, 0.082vw);
+  --edge: 4.6vw;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  background: #110507;
+  color-scheme: dark;
+}
+body {
+  color: #f6e9dc;
+  font:
+    400 clamp(16px, 1.06vw, 22px)/1.6 'Albert Sans',
+    sans-serif;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #d98080aa;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+a:focus-visible {
+  outline: 2px solid #ffc9a0;
+  outline-offset: 5px;
+}
+nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 8;
+  display: flex;
+  gap: 32px;
+  padding: 28px var(--edge) 52px;
+  font-weight: 500;
+  background: linear-gradient(#110507f5, #110507d9 45%, #11050700);
+  pointer-events: none;
+}
+nav a {
+  text-decoration: none;
+  pointer-events: auto;
+}
+nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: #ffc9a0;
+}
+.motion {
+  pointer-events: auto;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+  display: grid;
+  place-items: center;
+}
+.motion:hover {
+  opacity: 1;
+}
+.motion:focus-visible {
+  outline: 2px solid #ffc9a0;
+  outline-offset: 3px;
+  opacity: 1;
+}
+.motion svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.motion .play,
+.motion.paused .pause {
+  display: none;
+}
+.motion.paused .play {
+  display: block;
+}
+
+canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+#back {
+  z-index: 0;
+}
+#front {
+  z-index: 5;
+}
+#sky {
+  z-index: 6;
+}
+main {
+  position: relative;
+  z-index: 2;
+}
+section {
+  position: relative;
+  padding-inline: var(--edge);
+}
+h1,
+h2,
+.ghost,
+.co {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 26;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.06em 0.1em 0.14em 0;
+}
+h2,
+.ghost {
+  font-size: min(10.4vw, 20vh);
+}
+.co {
+  font-size: min(4.4vw, 8.4vh);
+  line-height: 1.02;
+  width: fit-content;
+}
+.kind {
+  font-size: 1.2em;
+  color: #f0b9a6;
+  margin-bottom: 1.3em;
+}
+p {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: 0.9em;
+}
+.when {
+  color: #f0b9a6;
+}
+#home {
+  height: 100vh;
+}
+h1 {
+  position: absolute;
+  left: var(--edge);
+  bottom: 22vh;
+  font-size: min(14.2vw, 27vh);
+  line-height: 0.88;
+  padding: 0.1em 0.1em 0.1em 0;
+  margin-bottom: -0.1em;
+}
+h1 span {
+  display: block;
+}
+h1 span + span {
+  margin-left: 1.05em;
+}
+.pin {
+  height: var(--long, 230vh);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#about {
+  --long: 260vh;
+}
+#about p {
+  max-width: none;
+  width: min(80vw, 1700px);
+  margin: 16vh auto 0;
+  font:
+    500 min(9vw, 17vh)/1.06 'Bodoni Moda',
+    serif;
+  letter-spacing: -0.02em;
+}
+#star .stage > div {
+  margin-left: 49vw;
+}
+.curve {
+  position: absolute;
+  left: var(--edge);
+  width: 40vw;
+  height: 16vh;
+  top: 78vh;
+  font-size: 0.95em;
+  color: #f0b9a6;
+}
+#track {
+  min-height: 130vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#mirror .stage {
+  justify-content: flex-start;
+  padding-top: 29vh;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 7vw;
+  position: relative;
+  width: 100%;
+}
+.pair:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -20vh;
+  bottom: -2vh;
+  width: 1px;
+  background: linear-gradient(transparent, #ffc9a0cc 25%, #ffc9a066 75%, transparent);
+}
+.pair h2 {
+  justify-self: end;
+  padding-right: 0;
+  font-size: min(9.4vw, 17vh);
+}
+.pair .ghost {
+  transform: scaleX(-1);
+  justify-self: start;
+  opacity: 0.42;
+  padding-right: 0;
+  font-size: min(9.4vw, 17vh);
+}
+pre {
+  font:
+    400 clamp(14px, 1.06vw, 22px)/1.62 'Spline Sans Mono',
+    monospace;
+  margin-top: 2.2vh;
+}
+pre b {
+  font-weight: 500;
+  color: #ff9d8f;
+}
+.pair pre:nth-of-type(1) {
+  justify-self: end;
+}
+pre span {
+  display: block;
+  min-height: 1.62em;
+}
+.turn span {
+  width: max-content;
+  transform-origin: 50% 50%;
+}
+.say {
+  margin: 4.5vh auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+#experience,
+#education {
+  padding-top: 24vh;
+}
+.row {
+  display: grid;
+  grid-template-columns: 13vw 14vw minmax(0, 1fr);
+  column-gap: 2.4vw;
+  align-items: center;
+}
+#experience .row {
+  min-height: 56vh;
+}
+#education .row {
+  min-height: 40vh;
+}
+.role {
+  font:
+    500 1.45em/1.25 'Bodoni Moda',
+    serif;
+  margin-bottom: 0.1em;
+}
+.row ul {
+  list-style: none;
+  margin-top: 0.9em;
+  max-width: 58ch;
+}
+.row li + li {
+  margin-top: 0.5em;
+}
+#awards {
+  --long: 260vh;
+}
+#awards .stage {
+  display: grid;
+  grid-template-columns: 44vw 1fr;
+  column-gap: 6vw;
+  align-content: center;
+  align-items: center;
+}
+.field {
+  height: 62vh;
+}
+.cap {
+  margin-top: 1em;
+  color: #f0b9a6;
+  font-variant-numeric: tabular-nums;
+}
+#awards .kind {
+  max-width: none;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 7.6em 1fr;
+  align-items: baseline;
+  padding: 0.5em 0;
+}
+dt {
+  font:
+    500 1.3em/1.3 'Bodoni Moda',
+    serif;
+}
+#skills {
+  padding-top: 24vh;
+  padding-bottom: 22vh;
+}
+#skills .row {
+  min-height: 9.6vh;
+}
+#skills h2 {
+  margin-bottom: 2vh;
+}
+.words {
+  font:
+    500 clamp(20px, 2.1vw, 46px)/1.32 'Bodoni Moda',
+    serif;
+}
+#contact {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 42vw;
+  padding-bottom: 15vh;
+}
+#contact h2 {
+  font-size: min(9.4vw, 18vh);
+}
+#contact p {
+  max-width: none;
+}
+.mail {
+  font:
+    500 clamp(22px, 2.9vw, 60px)/1.3 'Bodoni Moda',
+    serif;
+  margin: 0.45em 0 0.6em;
+}
+.links {
+  display: flex;
+  gap: 2em;
+}
+@media (max-width: 900px), (max-height: 560px) {
+  :root {
+    --s: min(0.092vh, 0.135vw);
+  }
+  nav {
+    gap: 24px;
+    background: linear-gradient(#110507fa 56%, #11050700);
+  }
+  h1 {
+    bottom: auto;
+    top: 13vh;
+    margin: 0;
+    font-size: min(14.2vw, 21.5vh);
+  }
+  h2,
+  .ghost,
+  .pair h2,
+  .pair .ghost {
+    font-size: min(11vw, 20vh);
+  }
+  .pin {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+    display: block;
+  }
+  #about {
+    padding-block: 46vh 26vh;
+  }
+  #about p {
+    width: auto;
+    margin-top: 0;
+    font-size: min(5.4vw, 9vh);
+  }
+  #flame,
+  #star,
+  #track {
+    display: block;
+    min-height: 0;
+    padding-top: 64vh;
+    padding-bottom: 16vh;
+  }
+  #star .stage > div {
+    margin-left: 0;
+  }
+  .curve {
+    top: -18vh;
+    width: calc(100vw - 2 * var(--edge));
+    height: 12vh;
+  }
+  #mirror {
+    padding-block: 34vh 20vh;
+  }
+  #mirror .stage {
+    padding-top: 0;
+  }
+  .pair {
+    column-gap: 9vw;
+  }
+  pre {
+    font-size: clamp(10px, 2.35vw, 17px);
+  }
+  .row {
+    grid-template-columns: 19vw minmax(0, 1fr);
+    column-gap: 3vw;
+    row-gap: 0.4em;
+    align-content: center;
+  }
+  .row i {
+    grid-row: 1/3;
+  }
+  .row .when,
+  .row > :last-child {
+    grid-column: 2;
+  }
+  .co {
+    font-size: min(7vw, 11vh);
+  }
+  #experience .row,
+  #education .row {
+    min-height: 0;
+    padding-block: 6vh;
+  }
+  #skills .row {
+    min-height: 0;
+    padding-block: 2.2vh;
+  }
+  #awards {
+    padding-block: 18vh;
+  }
+  #awards .stage {
+    display: block;
+  }
+  .field {
+    height: 46vh;
+  }
+  #awards h2 {
+    margin-top: 7vh;
+  }
+  #contact h2 {
+    font-size: min(9vw, 17vh);
+  }
+  .mail {
+    font-size: min(3.8vw, 34px);
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 0.5em 1.6em;
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    gap: 18px;
+  }
+  #contact {
+    height: max(100vh, 680px);
+    justify-content: flex-start;
+    padding: 15vh var(--edge) 0;
+  }
+  #contact h2 {
+    font-size: 14vw;
+  }
+  .mail {
+    font-size: 6vw;
+  }
+}
+.plain main [data-l] {
+  opacity: 1 !important;
+}
+.plain [data-g] {
+  background: none !important;
+  color: #f3c9b8;
+}
+.plain canvas,
+.plain .motion {
+  visibility: hidden;
+}
+.plain .turn span {
+  transform: none !important;
+}
+[data-g] {
+  background-image: linear-gradient(#32121a, #32121a);
+}
